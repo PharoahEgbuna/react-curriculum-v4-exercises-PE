@@ -15,10 +15,12 @@ export default function BugEffectLoop() {
 
   useEffect(() => {
     setCount(count + 1);
-  });
+  }, []);
 
   return <p>Bug 1 Count: {count}</p>;
 }
 
 // Explanation:
 // (Write your explanation here)
+// The effect loops infinitely if no dependency array is given, or if count is placed in the array.
+// Therefore the solution to this bug is to provide an array but leave it empty so its effect only occurs once on inital render.

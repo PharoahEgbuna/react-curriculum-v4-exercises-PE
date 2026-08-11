@@ -1,3 +1,11 @@
-export default function Child() {
-  return <button onClick={() => {}}>Increment Counter</button>;
+export default function Child({ incrementFunc }) {
+  return (
+    <button
+      onClick={() => {
+        incrementFunc();
+      }}
+    >
+      Increment Counter
+    </button>
+  );
 }
