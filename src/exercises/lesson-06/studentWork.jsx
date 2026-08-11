@@ -1,9 +1,14 @@
+import UserProfile from './components/userProfile';
+import TaskItem from './components/taskItem';
+import TaskFilterButtons from './components/taskFilterButtons';
+import { filterChange } from './utils/VisibilityChanger';
 import { useEffect, useState } from 'react';
 
 export default function StudentWork() {
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState('all');
   const [loading, setLoading] = useState(true);
+  const user = 'Student';
 
   //  #1: Data fetching + state + UI logic all mixed together
   useEffect(() => {
@@ -20,13 +25,13 @@ export default function StudentWork() {
   }, []);
 
   // #2: Filtering logic inside component
-  let visibleTasks = tasks;
-  if (filter === 'completed') {
-    visibleTasks = tasks.filter((task) => task.completed);
-  }
-  if (filter === 'pending') {
-    visibleTasks = tasks.filter((task) => !task.completed);
-  }
+  // let visibleTasks = tasks;
+  // if (filter === 'completed') {
+  //   visibleTasks = tasks.filter((task) => task.completed);
+  // }
+  // if (filter === 'pending') {
+  //   visibleTasks = tasks.filter((task) => !task.completed);
+  // }
 
   if (loading) {
     return <p>Loading tasks...</p>;
@@ -35,22 +40,27 @@ export default function StudentWork() {
   return (
     <div>
       {/* #3: Hardcoded UI, not reusable */}
-      <h2>Welcome, Student</h2>
+      {/* <h2>Welcome, Student</h2> */}
+      <UserProfile user={user} />
 
       {/* #4: Repeated button JSX */}
-      <div>
-        <button onClick={() => setFilter('all')}>All</button>
-        <button onClick={() => setFilter('completed')}>Completed</button>
-        <button onClick={() => setFilter('pending')}>Pending</button>
-        <p>Current filter: {filter}</p>
-      </div>
+      <TaskFilterButtons
+        taskList={tasks}
+        filter={filter}
+        setFilter={setFilter}
+      />
 
       {/* #5: Inline list rendering */}
-      <ul>
+      {/* <ul>
         {visibleTasks.map((task) => (
           <li key={task.id}>
             {task.title} {task.completed ? '✅' : '⏳'}
           </li>
+        ))}
+      </ul> */}
+      <ul>
+        {filterChange(tasks, filter).map((task) => (
+          <TaskItem key={task.id} task={task} />
         ))}
       </ul>
     </div>
